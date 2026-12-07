@@ -236,6 +236,8 @@ Do not pass local filesystem paths directly to post creation.
 
 Composition is inferred from the attached media. Check the current publishing schema before assuming an account supports text-only, images, video, mixed media, alt text, thumbnails, or other media features.
 
+Tag people on Instagram on the media item, never in target settings: when `capability.media.userTags` is present (Instagram posts, Reels and carousel items; never Stories or other platforms), a media item may carry `userTags`, for example `{"id":"media_123","userTags":[{"username":"natgeo","x":0.32,"y":0.61}]}`. Photo tags need both `x` and `y`, 0–1 fractions of the original image measured from its top-left corner: look at the image to choose where each person is, and if you cannot see the image, ask the user where the person is instead of guessing. Never send a photo tag without a position. Reels and videos take the username only. Usernames have no `@`. Keep the post within `maxPerPost` tags (20) and tag each username once per item. When updating `media`, resend `userTags` on items that should keep them; an item sent without them loses its tags.
+
 ## Platform-specific settings
 
 Do not invent platform settings. Discover the current schema/options first.
