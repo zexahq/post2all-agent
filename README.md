@@ -38,7 +38,7 @@ The end user does not need a post2all account, login, or browser session, and th
 
 Agents should list accounts, then call `publishing_schema` once with all selected account IDs before composing. It returns only public publishing capabilities, fixed choices, and account overrides such as X subscription limits. Call `publishing_options` only when the schema requests account discovery (for example Discord channels or TikTok creator restrictions). Do not send a fixed post type. Composition is inferred from attached media; mixed image/video is allowed only when a platform sets `media.allowMixedMedia`.
 
-When a selected capability includes `media.convertPngToJpeg: true`, PNG conversion is handled automatically at publish time and needs no extra MCP or API field. If source media or a crop derivative is missing or deleted, only the affected target fails with `MEDIA_UNAVAILABLE` and the message `Media is unavailable.`; other targets continue independently.
+When a selected capability includes `media.convertPngToJpeg: true`, PNG conversion is handled automatically at publish time and needs no extra MCP or API field. If source media or a crop derivative is missing or deleted, only the affected target fails with `MEDIA_UNAVAILABLE`, and its `error` explains the cause in a plain sentence; other targets continue independently.
 
 On MCP, call the read-only `post_validate` tool after constructing targets and before creating the post.
 
